@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> hola culona </title>
+    <style>
+        body {
+            font-family: 'Courier New', monospace;
+            background: linear-gradient(45deg, #ff9a9e, #fecfef, #fecfef, #ff9a9e);
+            background-size: 400% 400%;
+            animation: gradiente 3s ease infinite;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+        @keyframes gradiente {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .contenedor {
+            text-align: center;
+            background: rgba(255,255,255,0.95);
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            transform: scale(0) rotate(-5deg);
+            animation: aparecer 1.2s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+        }
+        @keyframes aparecer {
+            to { transform: scale(1) rotate(0deg); }
+        }
+        h1 { 
+            color: #e74c3c; 
+            font-size: 2.2em; 
+            margin: 0 0 20px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            animation: rebote 0.6s infinite;
+        }
+        @keyframes rebote {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .pixelart {
+            image-rendering: pixelated;
+            image-rendering: -moz-crisp-edges;
+            image-rendering: crisp-edges;
+            width: 120px;
+            height: 96px;
+            margin: 20px auto;
+            animation: flotar 2s ease-in-out infinite;
+            filter: drop-shadow(3px 5px 5px rgba(0,0,0,0.3));
+        }
+        @keyframes flotar {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+        .pan-superior { background: #f4c430; }
+        .lechuga { background: #4CAF50; }
+        .tomate { background: #e91e63; }
+        .queso { background: #FF9800; }
+        .carne { background: #8B4513; }
+        .pan-inferior { background: #f4c430; }
+    </style>
+</head>
+<body>
+    <div class="contenedor">
+        <h1> ¡hola culona! </h1>
+        <div class="pixelart" id="hamburguesa"></div>
+        <p style="font-size: 1.4em; color: #333; margin: 20px 0; line-height: 1.4;">
+            "te extraño, hazme hamburguesa plis"
+        </p>
+        <div style="font-size: 0.9em; color: #666; font-style: italic;">
+            Con amor balbestia 
+        </div>
+    </div>
+
+    <script>
+        // Crear pixel art hamburguesa (16x12 píxeles)
+        const canvas = document.createElement('canvas');
+        canvas.width = 16;
+        canvas.height = 12;
+        canvas.style.width = '120px';
+        canvas.style.height = '96px';
+        canvas.className = 'pixelart';
+        document.getElementById('hamburguesa').appendChild(canvas);
+
+        const ctx = canvas.getContext('2d');
+        ctx.imageSmoothingEnabled = false;
+
+        // Hamburguesa pixel art (colores por píxel)
+        const pixels = [
+            // Pan superior (amarillo)
+            '00000000000000',
+            '00011111111000',
+            '00111222221100',
+            '01122333332210',
+            // Lechuga (verde)
+            '12233444443321',
+            '23445555555432',
+            // Tomate (rojo)
+            '34556666666543',
+            // Queso (naranja)
+            '45667777777654',
+            // Carne (marrón)
+            '56778888888765',
+            // Pan inferior (amarillo)
+            '67889999999876',
+            '789aaaaaaa9978',
+            '89abbbbbbbba98'
+        ];
+
+        const colores = {
+            '0': '#f4c430', // Pan
+            '1': '#4CAF50', // Lechuga
+            '2': '#e91e63', // Tomate
+            '3': '#FF9800', // Queso
+            '4': '#8B4513', // Carne
+            '5': '#D2691E', // Carne oscura
+            '6': '#f4c430', // Pan
+            '7': '#FFEB3B', // Detalles pan
+            '8': '#8B4513', // Sombra carne
+            '9': '#f4c430', // Pan inferior
+            'a': '#FF9800', // Queso borde
+            'b': '#654321'  // Sombra
+        };
+
+        // Dibujar píxeles
+        for (let y = 0; y < 12; y++) {
+            for (let x = 0; x < 16; x++) {
+                const color = colores[pixels[y][x] || '0'];
+                ctx.fillStyle = color;
+                ctx.fillRect(x, y, 1, 1);
+            }
+        }
+    </script>
+</body>
+</html>
